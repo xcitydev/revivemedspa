@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf8f3;
+  --foreground: #16181d;
+  --ink: #16181d;
+  --ink-soft: #2a2d35;
+  --cream: #faf8f3;
+  --cream-deep: #f1ecdf;
+  --gold: #b08d57;
+  --gold-light: #d4b98c;
+  --gold-pale: #ece0cb;
+  --muted: #6b6f76;
+  --line: rgba(22, 24, 29, 0.08);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-luxe: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-pale: var(--gold-pale);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-jost);
+  --font-display: var(--font-cormorant);
+
+  --animate-marquee: marquee 45s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jost), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold-pale);
+  color: var(--ink);
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Gold gradient text — oklch interpolation avoids muddy midpoints */
+.text-gold-gradient {
+  background: linear-gradient(100deg in oklch, #8a6a3b, #d4b98c 45%, #b08d57 70%, #e9d4ae);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Multi-layer shadow instead of border (adapts to varied backgrounds) */
+.card-shadow {
+  box-shadow:
+    0px 0px 0px 1px rgba(22, 24, 29, 0.05),
+    0px 1px 2px -1px rgba(22, 24, 29, 0.06),
+    0px 2px 8px 0px rgba(22, 24, 29, 0.04);
+  transition: box-shadow 200ms var(--ease-luxe), transform 200ms var(--ease-luxe);
+}
+
+.card-shadow:hover {
+  box-shadow:
+    0px 0px 0px 1px rgba(22, 24, 29, 0.07),
+    0px 2px 4px -1px rgba(22, 24, 29, 0.08),
+    0px 8px 24px -4px rgba(176, 141, 87, 0.18);
+}
+
+/* Hairline gold rule */
+.gold-rule {
+  background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold-light) 70%, transparent);
+  height: 1px;
+}
+
+/* Fine grain texture over dark sections */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Marquee pauses on hover; removed entirely for reduced motion */
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+}
