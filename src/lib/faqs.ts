@@ -21,8 +21,8 @@ export const generalFaqs: Faq[] = [
   },
   {
     q: "How do I book an appointment?",
-    a: "Call Highland Village at (972) 236-7060 or Highland Park at (469) 638-9368, or visit our contact page to request an appointment. Same-week appointments are usually available.",
-    keywords: ["book", "appointment", "schedule", "consultation", "visit", "reserve"],
+    a: "You can [book an appointment](/contact) right on this site, or call Highland Village at (972) 236-7060 or Highland Park at (469) 638-9368. Same-week appointments are usually available.",
+    keywords: ["book", "appointment", "schedule", "consultation", "visit", "reserve", "get started"],
   },
   {
     q: "What services do you offer?",
@@ -61,7 +61,7 @@ export const generalFaqs: Faq[] = [
   },
   {
     q: "What are your current specials?",
-    a: "Current offers include: 3 PRP microneedling sessions for $799 (normally $1,200+), the Skin Rejuvenation Package at $1,800 (includes 2 free HydraFacials, 20% off laser hair removal, 10% off Botox), Retatrutide from $249/month, and 50% off your first month of medical weight loss.",
+    a: "Current offers include: 3 PRP microneedling sessions for $799 (normally $1,200+), the Skin Rejuvenation Package at $1,800, Retatrutide from $249/month, and 50% off your first month of medical weight loss. See them all on our [specials page](/specials) or [book now](/contact).",
     keywords: ["special", "deal", "promo", "discount", "offer", "package", "sale"],
   },
   {

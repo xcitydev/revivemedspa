@@ -20,6 +20,7 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
     default: `${site.name} | Highland Village & Highland Park, TX`,
     template: `%s | ${site.shortName}`,
@@ -34,9 +35,15 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: site.name,
-    description: site.tagline,
+    description: `${site.tagline}. Concierge primary care & luxury med spa in Highland Village and Highland Park, TX. Rated ${site.googleRating}★ on Google.`,
     type: "website",
     locale: "en_US",
+    siteName: site.shortName,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.name,
+    description: site.tagline,
   },
 };
 
